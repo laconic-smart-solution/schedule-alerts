@@ -1,0 +1,7 @@
+<%- include('layout-top', { title: t('nav.deadlines') }) %>
+<div class="head"><h1><%= t('nav.deadlines') %></h1><a class="button" href="/deadlines/new"><%= t('action.addDate') %></a></div>
+<%- include('filters', { action: '/deadlines', status }) %>
+<% if (!rows.length) { %><p class="empty"><%= t('group.empty') %></p><% } else { %>
+<ul class="items"><% for (const d of rows) { %><%- include('item', { d }) %><% } %></ul>
+<% } %>
+<%- include('layout-bottom') %>

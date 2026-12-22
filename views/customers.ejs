@@ -1,0 +1,14 @@
+<%- include('layout-top', { title: t('nav.customers') }) %>
+<div class="head"><h1><%= t(archived ? 'customers.archived' : 'nav.customers') %></h1><a class="button" href="/customers/new"><%= t('action.addCustomer') %></a></div>
+<form class="filters" method="post" action="/customers/search"><label><%= t('action.search') %><input type="search" name="q" value="<%= q %>"></label><button class="secondary"><%= t('action.search') %></button></form>
+<% if (!customers.length) { %><p class="empty"><%= t('customers.empty') %></p><% } else { %>
+<div class="scroll"><table>
+  <thead><tr><th><%= t('field.name') %></th><th><%= t('field.nationality') %></th><th><%= t('field.visa_expiry') %></th><th><%= t('done.next') %></th><th><%= t('field.staff') %></th></tr></thead>
+  <tbody><% for (const c of customers) { %><tr>
+    <td><a href="/customers/<%= c.id %>"><%= c.name %></a></td><td><%= c.nationality %></td>
+    <td><%= c.visa_expiry ? date(c.visa_expiry) : '' %></td><td><%= c.next_date ? `${date(c.next_date)} (${left(c.next_date, null)})` : '' %></td><td><%= c.staff_name ?? '' %></td>
+  </tr><% } %></tbody>
+</table></div>
+<% } %>
+<p><a class="quiet" href="/customers<%= archived ? '' : '?archived=1' %>"><%= t(archived ? 'customers.current' : 'customers.archived') %></a></p>
+<%- include('layout-bottom') %>

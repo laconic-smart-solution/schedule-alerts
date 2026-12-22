@@ -1,0 +1,12 @@
+<% const title = person ? `${t('action.edit')}: ${person.name}` : t('action.addUser'); %>
+<%- include('layout-top', { title }) %>
+<h1><%= title %></h1>
+<form class="card narrow" method="post">
+  <label><%= t('field.name') %><input name="name" value="<%= values.name ?? '' %>" autocomplete="off" required></label>
+  <label><%= t('field.email') %><input type="email" name="email" value="<%= values.email ?? '' %>" autocomplete="off" required></label>
+  <label><%= t('field.role') %><select name="role"><% for (const x of ['staff', 'admin']) { %><option value="<%= x %>"<% if (values.role === x) { %> selected<% } %>><%= t('role.' + x) %></option><% } %></select></label>
+  <label><%= t(person ? 'field.newPassword' : 'field.password') %><input type="password" name="password" minlength="10" autocomplete="new-password"<% if (!person) { %> required<% } %>><small><%= t(person ? 'users.passwordHelp' : 'users.newPasswordHelp') %></small></label>
+  <% if (person) { %><label class="tick"><input type="checkbox" name="active" value="1"<% if (values.active) { %> checked<% } %>> <%= t('field.active') %></label><% } %>
+  <p class="actions"><button><%= t('action.save') %></button> <a href="/admin/users"><%= t('action.back') %></a></p>
+</form>
+<%- include('layout-bottom') %>

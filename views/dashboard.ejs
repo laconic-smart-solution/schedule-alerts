@@ -1,0 +1,14 @@
+<%- include('layout-top', { title: t('nav.dashboard') }) %>
+<div class="head"><h1><%= t('nav.dashboard') %></h1><a class="button" href="/deadlines/new"><%= t('action.addDate') %></a></div>
+<%- include('filters', { action: '/' }) %>
+<% const names = Object.keys(groups); %>
+<ul class="tally"><% for (const g of names) { %><li class="<%= g %><%= groups[g].length ? '' : ' zero' %>"><a href="#<%= g %>"><b><%= groups[g].length %></b> <%= t('group.' + g) %></a></li><% } %></ul>
+<% if (names.every((g) => !groups[g].length)) { %><p class="empty"><%= t('dash.clear') %></p><% } %>
+<% for (const g of names) { if (!groups[g].length) continue; %>
+<section class="group <%= g %>" id="<%= g %>">
+  <h2><%= t('group.' + g) %></h2>
+  <ul class="items"><% for (const d of groups[g]) { %><%- include('item', { d }) %><% } %></ul>
+</section>
+<% } %>
+<p><a href="/deadlines"><%= t('dash.later') %></a></p>
+<%- include('layout-bottom') %>

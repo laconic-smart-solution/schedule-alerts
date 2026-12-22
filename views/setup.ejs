@@ -1,0 +1,10 @@
+<%- include('layout-top', { title: t('setup.title') }) %>
+<h1><%= t('setup.title') %></h1>
+<form class="card narrow" method="post" action="/setup">
+  <label><%= t('setup.code') %><input name="code" autocomplete="off" required><small><%= t('setup.help') %></small></label>
+  <label><%= t('field.name') %><input name="name" value="<%= values.name ?? '' %>" autocomplete="name" required></label>
+  <label><%= t('field.email') %><input type="email" name="email" value="<%= values.email ?? '' %>" autocomplete="username" required></label>
+  <label><%= t('field.password') %><input type="password" name="password" minlength="10" autocomplete="new-password" required><small><%= t('field.passwordHelp') %></small></label>
+  <button><%= t('action.save') %></button>
+</form>
+<%- include('layout-bottom') %>

@@ -1,0 +1,8 @@
+<%- include('layout-top', { title: t('nav.types') }) %>
+<div class="head"><h1><%= t('nav.types') %></h1><a class="button" href="/admin/types/new"><%= t('action.addType') %></a></div>
+<div class="scroll"><table>
+  <thead><tr><th><%= t('field.name') %></th><th><%= t('types.when') %></th><th><%= t('types.repeat') %></th></tr></thead>
+  <tbody><% for (const x of types) { %><tr><td><a href="/admin/types/<%= x.id %>"><%= typeName(x) %></a><% if (!x.active) { %> <b class="tag"><%= t('status.hidden') %></b><% } %></td>
+  <td><%= x.rows.map((r) => `${r.amount} ${t('unit.' + r.unit)}`).join(', ') %></td><td><%= x.repeat_days ?? '' %></td></tr><% } %></tbody>
+</table></div>
+<%- include('layout-bottom') %>

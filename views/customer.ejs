@@ -1,0 +1,19 @@
+<%- include('layout-top', { title: customer.name }) %>
+<div class="head"><h1><%= customer.name %></h1>
+<% if (customer.archived) { %><form method="post" action="/customers/<%= customer.id %>/restore"><b class="tag"><%= t('status.archived') %></b> <button class="secondary"><%= t('action.restore') %></button></form><% } else { %><a class="button secondary" href="/customers/<%= customer.id %>/edit"><%= t('action.edit') %></a><% } %></div>
+<section>
+  <h2><%= t('customers.dates') %></h2>
+  <% if (!customer.archived) { %><p class="adders"><% for (const x of types) { %><a class="button secondary small" href="/deadlines/new?customer=<%= customer.id %>&amp;type=<%= x.id %>">+ <%= typeName(x) %></a> <% } %></p><% } %>
+  <% if (!open.length) { %><p class="empty"><%= t('group.empty') %></p><% } else { %><ul class="items"><% for (const d of open) { %><%- include('item', { d }) %><% } %></ul><% } %>
+</section>
+<section>
+  <h2><%= t('customers.details') %></h2>
+  <dl>
+    <% for (const k of ['nationality', 'email', 'phone', 'passport_no', 'passport_expiry', 'visa_type', 'visa_expiry', 'notes']) { if (!customer[k]) continue; %>
+    <dt><%= t('field.' + k) %></dt><dd><%= k.endsWith('_expiry') ? date(customer[k]) : customer[k] %><% if (noAlert.includes(k) && !customer.archived) { %> <b class="tag warn"><%= t('customers.noAlert') %></b><% } %></dd><% } %>
+    <dt><%= t('field.staff') %></dt><dd><%= customer.staff_name ?? t('field.noStaff') %></dd>
+  </dl>
+</section>
+<% if (closed.length) { %><section><h2><%= t('customers.closed') %></h2><ul class="items"><% for (const d of closed) { %><%- include('item', { d }) %><% } %></ul></section><% } %>
+<% if (!customer.archived) { %><p><a class="quiet" href="/customers/<%= customer.id %>/archive"><%= t('action.archive') %></a></p><% } %>
+<%- include('layout-bottom') %>

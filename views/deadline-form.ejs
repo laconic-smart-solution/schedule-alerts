@@ -1,0 +1,27 @@
+<% const title = deadline ? t('action.edit') : t('action.addDate'); const closed = deadline && deadline.status !== 'open'; %>
+<%- include('layout-top', { title }) %>
+<% if (closed) { %>
+<h1><%= typeName(deadline) %></h1>
+<ul class="items"><%- include('item', { d: deadline }) %></ul>
+<% if (deadline.completed_on) { %><p><%= t('done.completed') %>: <%= date(deadline.completed_on) %></p><% } %>
+<% if (deadline.notes) { %><p class="notes"><%= deadline.notes %></p><% } %>
+<% if (!deadline.archived) { %><form method="post" action="/deadlines/<%= deadline.id %>/reopen"><button class="secondary"><%= t('action.reopen') %></button></form><% } %>
+<% } else { %>
+<h1><%= title %></h1>
+<form class="card" method="post">
+  <% if (stamp) { %><input type="hidden" name="stamp" value="<%= stamp %>"><% } %>
+  <label><%= t('field.type') %><select name="type_id" required><% if (!values.type_id) { %><option value="" selected><%= t('field.choose') %></option><% } %><% for (const x of types) { %><option value="<%= x.id %>"<% if (x.id === values.type_id) { %> selected<% } %>><%= typeName(x) %></option><% } %></select></label>
+  <label><%= t('field.customer') %> <i>(<%= t('field.optional') %>)</i><select name="customer_id"><option value=""><%= t('field.none') %></option><% for (const c of customers) { %><option value="<%= c.id %>"<% if (c.id === values.customer_id) { %> selected<% } %>><%= c.name %></option><% } %></select></label>
+  <label><%= t('field.title') %> <i>(<%= t('field.optional') %>)</i><input name="title" value="<%= values.title ?? '' %>" maxlength="200"><small><%= t('field.titleHelp') %></small></label>
+  <div class="pair">
+    <label><%= t('field.date') %><input type="date" name="due_date" value="<%= values.due_date ?? '' %>" required></label>
+    <label><%= t('field.time') %> <i>(<%= t('field.optional') %>)</i><input type="time" name="due_time" value="<%= values.due_time ?? '' %>"><small><%= t('field.timeHelp') %></small></label>
+  </div>
+  <label><%= t('field.staff') %><select name="staff_id"><option value=""><%= t('field.sameStaff') %></option><% for (const s of staff) { %><option value="<%= s.id %>"<% if (s.id === values.staff_id) { %> selected<% } %>><%= s.name %></option><% } %></select></label>
+  <label><%= t('field.notes') %><textarea name="notes" rows="4"><%= values.notes ?? '' %></textarea></label>
+  <p class="actions"><button><%= t('action.save') %></button>
+  <% if (deadline) { %><a class="button secondary" href="/deadlines/<%= deadline.id %>/done"><%= t('action.done') %></a> <a class="quiet" href="/deadlines/<%= deadline.id %>/cancel"><%= t('action.cancelDate') %></a>
+  <% } else { %><a href="<%= values.customer_id ? `/customers/${values.customer_id}` : '/' %>"><%= t('action.back') %></a><% } %></p>
+</form>
+<% } %>
+<%- include('layout-bottom') %>

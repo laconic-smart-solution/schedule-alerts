@@ -1,0 +1,8 @@
+<%- include('layout-top', { title: t('login.title') }) %>
+<h1><%= t('login.title') %></h1>
+<form class="card narrow" method="post" action="/login">
+  <label><%= t('field.email') %><input type="email" name="email" value="<%= email %>" autocomplete="username" required></label>
+  <label><%= t('field.password') %><input type="password" name="password" autocomplete="current-password" required></label>
+  <button><%= t('login.title') %></button>
+</form>
+<%- include('layout-bottom') %>

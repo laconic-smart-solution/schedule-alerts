@@ -1,0 +1,18 @@
+# Tells Render how to run the app. Email settings are added in the Render dashboard, never here.
+services:
+  - type: web
+    name: schedule-alerts
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/alerts.db

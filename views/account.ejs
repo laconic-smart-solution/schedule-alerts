@@ -1,0 +1,9 @@
+<%- include('layout-top', { title: t('nav.account') }) %>
+<h1><%= t('nav.account') %></h1>
+<p><%= user.name %> · <%= user.email %> · <%= t('role.' + user.role) %></p>
+<form class="card narrow" method="post" action="/account">
+  <label><%= t('field.currentPassword') %><input type="password" name="current" autocomplete="current-password" required></label>
+  <label><%= t('field.newPassword') %><input type="password" name="password" minlength="10" autocomplete="new-password" required><small><%= t('field.passwordHelp') %></small></label>
+  <button><%= t('action.save') %></button>
+</form>
+<%- include('layout-bottom') %>

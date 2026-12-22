@@ -1,0 +1,7 @@
+<%- include('layout-top', { title: t('nav.users') }) %>
+<div class="head"><h1><%= t('nav.users') %></h1><a class="button" href="/admin/users/new"><%= t('action.addUser') %></a></div>
+<div class="scroll"><table>
+  <thead><tr><th><%= t('field.name') %></th><th><%= t('field.email') %></th><th><%= t('field.role') %></th></tr></thead>
+  <tbody><% for (const p of people) { %><tr><td><a href="/admin/users/<%= p.id %>"><%= p.name %></a><% if (!p.active) { %> <b class="tag"><%= t('status.inactive') %></b><% } %></td><td><%= p.email %></td><td><%= t('role.' + p.role) %></td></tr><% } %></tbody>
+</table></div>
+<%- include('layout-bottom') %>

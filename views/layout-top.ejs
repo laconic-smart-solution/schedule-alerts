@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% if (refresh) { %><meta http-equiv="refresh" content="300"><% } %>
+  <title><%= title %> - <%= t('app.name') %></title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main"><%= t('nav.skip') %></a>
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="/"><%= t('app.name') %></a>
+    <div class="top-side">
+      <form method="post" action="/language"><button class="plain" name="lang" value="<%= lang === 'en' ? 'th' : 'en' %>" lang="<%= lang === 'en' ? 'th' : 'en' %>"><%= t('lang.other') %></button></form>
+      <% if (user) { %>
+      <a href="/account"><%= user.name %></a>
+      <form method="post" action="/logout"><button class="plain"><%= t('nav.logout') %></button></form>
+      <% } %>
+    </div>
+  </div>
+  <% if (user) {
+    const link = (href, key) => ({ href, key, on: href === '/' ? path === '/' : path.startsWith(href) });
+    const links = [link('/', 'nav.dashboard'), link('/alerts', 'nav.alerts'), link('/deadlines', 'nav.deadlines'), link('/customers', 'nav.customers')];
+    if (user.role === 'admin') links.push(link('/admin/users', 'nav.users'), link('/admin/types', 'nav.types'), link('/admin/history', 'nav.history')); %>
+  <nav>
+    <% for (const l of links) { %>
+    <a href="<%= l.href %>"<% if (l.on) { %> aria-current="page"<% } %>><%= t(l.key) %><% if (l.href === '/alerts' && unread) { %> <span class="count" data-unread="<%= unread %>"><%= unread %></span><% } %></a>
+    <% } %>
+  </nav>
+  <% } %>
+</header>
+<main id="main">
+<% if (emailMissing && path === '/') { %><p class="notice"><%= t('notice.noEmail') %></p><% } %>
+<% if (emailFailing && path === '/') { %><p class="notice"><%= t('notice.failing', { n: emailFailing }) %></p><% } %>
+<% if (errors.length) { %>
+<div class="errors" role="alert"><strong><%= t('error.title') %></strong><ul><% for (const e of errors) { %><li><%= e %></li><% } %></ul></div>
+<% } %>

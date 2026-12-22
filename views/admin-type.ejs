@@ -1,0 +1,17 @@
+<% const title = type ? `${t('action.edit')}: ${typeName(type)}` : t('action.addType'); const rows = [...values.rows.filter((r) => r.amount !== ''), ...Array(3).fill({ amount: '', unit: 'days' })]; %>
+<%- include('layout-top', { title }) %>
+<h1><%= title %></h1>
+<form class="card" method="post">
+  <% if (type) { %><p class="notice"><%= t('types.help') %></p><% } %>
+  <div class="pair">
+    <label><%= t('types.name_en') %><input name="name_en" value="<%= values.name_en ?? '' %>" required></label>
+    <label><%= t('types.name_th') %><input name="name_th" value="<%= values.name_th ?? '' %>" required></label>
+  </div>
+  <fieldset><legend><%= t('types.when') %></legend>
+    <% for (const r of rows) { %><div class="timing"><input name="amount" value="<%= r.amount %>" inputmode="numeric" aria-label="<%= t('types.amount') %>"><select name="unit" aria-label="<%= t('types.unit') %>"><% for (const u of ['days', 'hours']) { %><option value="<%= u %>"<% if (r.unit === u) { %> selected<% } %>><%= t('unit.' + u) %></option><% } %></select></div><% } %>
+    <small><%= t('types.whenHelp') %></small></fieldset>
+  <label><%= t('types.repeat') %> <i>(<%= t('field.optional') %>)</i><input name="repeat_days" value="<%= values.repeat_days ?? '' %>" inputmode="numeric"><small><%= t('types.repeatHelp') %></small></label>
+  <label class="tick"><input type="checkbox" name="active" value="1"<% if (values.active) { %> checked<% } %>> <%= t('types.active') %></label>
+  <p class="actions"><button><%= t('action.save') %></button> <a href="/admin/types"><%= t('action.back') %></a></p>
+</form>
+<%- include('layout-bottom') %>

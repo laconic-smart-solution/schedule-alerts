@@ -1,0 +1,20 @@
+<% const title = customer ? `${t('action.edit')}: ${customer.name}` : t('action.addCustomer'); %>
+<%- include('layout-top', { title }) %>
+<h1><%= title %></h1>
+<form class="card" method="post">
+  <% if (stamp) { %><input type="hidden" name="stamp" value="<%= stamp %>"><% } %>
+  <label><%= t('field.name') %><input name="name" value="<%= values.name ?? '' %>" maxlength="200" required></label>
+  <div class="pair">
+    <label><%= t('field.nationality') %><input name="nationality" value="<%= values.nationality ?? '' %>"></label>
+    <label><%= t('field.staff') %><select name="staff_id"><option value=""><%= t('field.noStaff') %></option><% for (const s of staff) { %><option value="<%= s.id %>"<% if (s.id === values.staff_id) { %> selected<% } %>><%= s.name %></option><% } %></select></label>
+    <label><%= t('field.email') %><input name="email" value="<%= values.email ?? '' %>" inputmode="email"></label>
+    <label><%= t('field.phone') %><input name="phone" value="<%= values.phone ?? '' %>" inputmode="tel"></label>
+    <label><%= t('field.visa_type') %><input name="visa_type" value="<%= values.visa_type ?? '' %>"></label>
+    <label><%= t('field.visa_expiry') %><input type="date" name="visa_expiry" value="<%= values.visa_expiry ?? '' %>"><small><%= t('field.expiryHelp') %></small></label>
+    <label><%= t('field.passport_no') %><input name="passport_no" value="<%= values.passport_no ?? '' %>" autocomplete="off"></label>
+    <label><%= t('field.passport_expiry') %><input type="date" name="passport_expiry" value="<%= values.passport_expiry ?? '' %>"><small><%= t('field.expiryHelp') %></small></label>
+  </div>
+  <label><%= t('field.notes') %><textarea name="notes" rows="4"><%= values.notes ?? '' %></textarea></label>
+  <p class="actions"><button><%= t('action.save') %></button> <a href="<%= customer ? `/customers/${customer.id}` : '/customers' %>"><%= t('action.back') %></a></p>
+</form>
+<%- include('layout-bottom') %>

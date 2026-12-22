@@ -1,0 +1,12 @@
+<%# Needs: filter, action; optional: status %>
+<form class="filters" method="get" action="<%= action %>">
+  <label><%= t('filter.who') %>
+    <select name="who"><option value="all"><%= t('filter.everyone') %></option><option value="me"<% if (filter.who === 'me') { %> selected<% } %>><%= t('filter.mine') %></option></select></label>
+  <label><%= t('field.type') %>
+    <select name="type"><option value=""><%= t('filter.allTypes') %></option><% for (const x of filter.types) { %><option value="<%= x.id %>"<% if (x.id === filter.typeId) { %> selected<% } %>><%= typeName(x) %></option><% } %></select></label>
+  <% if (locals.status) { %>
+  <label><%= t('filter.status') %>
+    <select name="status"><option value="open"><%= t('status.open') %></option><option value="closed"<% if (status === 'closed') { %> selected<% } %>><%= t('customers.closed') %></option></select></label>
+  <% } %>
+  <button class="secondary"><%= t('action.show') %></button>
+</form>

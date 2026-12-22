@@ -1,0 +1,17 @@
+<%- include('layout-top', { title: t('nav.alerts') }) %>
+<div class="head"><h1><%= t('nav.alerts') %></h1><% if (unread) { %><form method="post" action="/alerts/read-all"><button class="secondary"><%= t('action.markAllRead') %></button></form><% } %></div>
+<% if (!alerts.length) { %><p class="empty"><%= t('alerts.empty') %></p><% } else { %>
+<ul class="items">
+<% for (const a of alerts) { %>
+<li class="item<%= a.read_at ? ' read' : ' unread' %>">
+  <div class="when"><strong><%= a.current ? left(a.due_date, a.due_time) : a.status === 'open' ? '' : t('status.' + a.status) %></strong><span><%= due(a.due_date, a.due_time) %></span></div>
+  <div class="what">
+    <a href="/deadlines/<%= a.deadline_id %>/edit"><%= typeName(a) %><% if (a.title) { %>: <%= a.title %><% } %></a>
+    <span><% if (!a.read_at) { %><b class="tag"><%= t('alerts.new') %></b> <% } %><% if (a.customer) { %><%= a.customer %> · <% } %><%= moment(a.created_at) %></span>
+  </div>
+  <% if (!a.read_at) { %><form method="post" action="/alerts/<%= a.id %>/read"><button class="secondary small"><%= t('action.markRead') %></button></form><% } %>
+</li>
+<% } %>
+</ul>
+<% } %>
+<%- include('layout-bottom') %>

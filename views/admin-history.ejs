@@ -1,0 +1,11 @@
+<%- include('layout-top', { title: t('nav.history') }) %>
+<h1><%= t('nav.history') %></h1>
+<% if (failed.length) { %><section><h2><%= t('history.failed') %></h2><div class="scroll"><table>
+  <thead><tr><th><%= t('history.when') %></th><th><%= t('history.who') %></th><th><%= t('history.what') %></th><th><%= t('history.reason') %></th></tr></thead>
+  <tbody><% for (const f of failed) { %><tr><td><%= moment(f.created_at) %></td><td><%= f.person %></td><td><a href="/deadlines/<%= f.deadline_id %>/edit"><%= [typeName(f), f.title, f.customer].filter(Boolean).join(' · ') %></a></td><td><%= f.email_error %></td></tr><% } %></tbody>
+</table></div></section><% } %>
+<section><h2><%= t('history.changes') %></h2><div class="scroll"><table>
+  <thead><tr><th><%= t('history.when') %></th><th><%= t('history.who') %></th><th><%= t('history.what') %></th><th><%= t('history.details') %></th></tr></thead>
+  <tbody><% for (const c of changes) { %><tr><td><%= moment(c.at) %></td><td><%= c.name %></td><td><%= t('audit.' + c.action) %> <%= t('entity.' + c.entity) %> <%= c.entity_id %></td><td><%= c.details %></td></tr><% } %></tbody>
+</table></div></section>
+<%- include('layout-bottom') %>

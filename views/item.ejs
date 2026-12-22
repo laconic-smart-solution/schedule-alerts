@@ -1,0 +1,9 @@
+<%# One date in a list. Needs: d %>
+<li class="item">
+  <div class="when"><strong><%= d.status === 'open' ? left(d.due_date, d.due_time) : t('status.' + d.status) %></strong><span><%= due(d.due_date, d.due_time) %></span></div>
+  <div class="what">
+    <a href="/deadlines/<%= d.id %>/edit"><%= typeName(d) %><% if (d.title) { %>: <%= d.title %><% } %></a>
+    <span><% if (d.customer_id) { %><a class="quiet" href="/customers/<%= d.customer_id %>"><%= d.customer %></a> · <% } %><%= d.staff_name ?? t('role.admin') %></span>
+  </div>
+  <% if (d.status === 'open') { %><a class="button small" href="/deadlines/<%= d.id %>/done"><%= t('action.done') %></a><% } %>
+</li>

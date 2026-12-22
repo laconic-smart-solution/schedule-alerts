@@ -1,0 +1,11 @@
+<%- include('layout-top', { title: t('done.title') }) %>
+<h1><%= t('done.title') %></h1>
+<p><strong><%= typeName(d) %><% if (d.title) { %>: <%= d.title %><% } %></strong><% if (d.customer) { %> · <%= d.customer %><% } %> · <%= due(d.due_date, d.due_time) %></p>
+<form class="card narrow" method="post">
+  <label><%= t('done.completed') %><input type="date" name="completed_on" value="<%= values.completed_on %>" required></label>
+  <label><%= t('done.next') %><input type="date" name="next_date" value="<%= values.next_date %>"><small><%= t('done.nextHelp') %></small></label>
+  <% if (d.code === 'report90') { %><p class="notice"><%= t('done.reportHelp') %></p><% } %>
+  <label class="tick"><input type="checkbox" name="checked" value="1"> <%= t('done.checked') %></label>
+  <p class="actions"><button><%= t('action.done') %></button> <% if (d.repeat_days) { %><button class="secondary" name="recalculate" value="1"><%= t('action.recalculate') %></button><% } %> <a href="/deadlines/<%= d.id %>/edit"><%= t('action.back') %></a></p>
+</form>
+<%- include('layout-bottom') %>
