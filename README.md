@@ -14,11 +14,25 @@ To start it from PowerShell instead, use `npm.cmd install` once, then `npm.cmd s
 
 Alerts are sent only while the app is running. If it was off, staff get one alert with the real time left when it starts again.
 
+## Automatic start on this computer
+
+A Windows task named "Schedule Alerts" runs `run-hidden.cmd` when you sign in, with no window.
+It checks every minute and starts the app again if it stopped. Messages are in `data/app.log`.
+
+- To turn the app off, double-click `turn-off.cmd`. It stays off, also after a restart, until you turn it on.
+- To turn it on, double-click `turn-on.cmd`.
+- After changing `.env`, turn it off and on again.
+
+Do not use `start.cmd` while this is on. The app is already running.
+
 ## Send alerts by email
 
-1. Copy `.env.example` to a new file named `.env`.
-2. Fill in the email server, user, password and "from" address from your email provider.
-3. Restart the app.
+1. Copy `.env.example` to a new file named `.env`, unless it is already there.
+2. Fill in the email server, user and password from your email provider, and save.
+   For Google, use `smtp.gmail.com` and an app password (Google Account, 2-Step Verification must be on).
+3. Restart the app (see "Automatic start on this computer").
+
+Double-click `test-email.cmd` to send a test email to that address.
 
 An email that fails is tried again for a day. Admins see a notice on the dashboard, and the reason is under History.
 Keep `.env` private. Never send it to anyone.

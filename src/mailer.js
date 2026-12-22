@@ -8,10 +8,13 @@ const TOO_OLD = 2 * 1440 * MIN; // the alert stays in the app; an old email woul
 
 export function makeTransport(env) {
   if (!env.SMTP_HOST) return null;
+  const google = env.SMTP_HOST === 'smtp.gmail.com';
+  // Half-filled settings would fail for every alert, so they count as not set up.
+  if (Boolean(env.SMTP_USER) !== Boolean(env.SMTP_PASSWORD) || (google && !env.SMTP_USER)) return null;
   const port = Number(env.SMTP_PORT || 587);
   return nodemailer.createTransport({
     host: env.SMTP_HOST, port, secure: port === 465, requireTLS: port !== 465 && Boolean(env.SMTP_USER), // never send the password unencrypted
-    auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASSWORD } : undefined,
+    auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: google ? env.SMTP_PASSWORD.replace(/\s/g, '') : env.SMTP_PASSWORD } : undefined,
     // A slow server may already have accepted the message. Giving up early would send it twice.
     connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 600_000,
   });
@@ -26,7 +29,7 @@ export function buildEmail(row, nowMs, { from, baseUrl } = {}) {
     `${t(lang, 'field.type')}: ${what}`,
     row.customer && `${t(lang, 'field.customer')}: ${row.customer}`,
     `${t(lang, 'field.date')}: ${formatDue(lang, row.due_date, row.due_time)} (${left})`, '',
-    baseUrl && `${t(lang, 'email.open')}: ${baseUrl}/deadlines/${row.deadline_id}/edit`,
+    baseUrl && !/\/\/(localhost|127\.)/.test(baseUrl) && `${t(lang, 'email.open')}: ${baseUrl}/deadlines/${row.deadline_id}/edit`,
     t(lang, 'email.done'),
   ];
   return {
